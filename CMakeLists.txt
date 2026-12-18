@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(VHSGenerationLoss VERSION 0.4.1)
+project(VHSGenerationLoss VERSION 0.5.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -26,7 +26,11 @@ juce_add_plugin(VHSGenerationLoss
 target_sources(VHSGenerationLoss PRIVATE
     src/PluginProcessor.cpp
     src/PluginProcessor.h
-    src/VhsDsp.hpp)
+    src/Chain.cpp
+    src/Chain.h
+    src/FaustLin.cpp
+    src/FaustHif.cpp
+    src/FaustOut.cpp)
 
 target_include_directories(VHSGenerationLoss PRIVATE src faust_include)
 
